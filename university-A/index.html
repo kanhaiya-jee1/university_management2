@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Global University Apply Now</title>
+
+  <style>
+    /* New Color Theme */
+    :root {
+      --primary: #ff6b00;
+      --primary-dark: #cc5500;
+      --bg: #fff7f0;
+      --text: #333;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff6b00, #ff9e40);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+      animation: fadeSlideDown 1.2s ease;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1, h2 {
+      color: var(--primary);
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(255,107,0,0.4);
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(255,107,0,0.6);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 1.4s ease;
+    }
+
+    input, select {
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(255,107,0,0.4);
+      outline: none;
+    }
+
+    #formMsg {
+      margin-top: 10px;
+    }
+
+    .success { color: green; }
+    .error { color: red; }
+
+    /* Modal */
+    #feesModal {
+      position: fixed;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.5s;
+    }
+
+    #feesModal .content {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 520px;
+      animation: popIn 0.5s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td, th {
+      padding: 10px;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 18px; }
+      header { padding: 50px 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Apex International University</h1>
+    <p>Shaping your future with innovation and excellence.</p>
+  </header>
+
+  <main>
+    <div class="cta-buttons">
+      <button id="checkFees">Check Course Fees</button>
+      <button id="applyNow">Apply Now</button>
+      <a href="Welcome to Our University.pdf" target="_blank"><button>Download Brochure</button></a>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p> Apex Global University provides world-class education with modern learning methods, advanced infrastructure, and top-tier placements.</p>
+    </section>
+
+    <section>
+      <h2>Apply Now</h2>
+
+      <form id="leadForm">
+        <input type="text" name="fullName" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="tel" name="phone" placeholder="Phone (10 digits)" required />
+
+        <select name="state" required>
+          <option value="">Select State</option>
+          <option>Punjab</option>
+          <option>Delhi</option>
+          <option>Karnataka</option>
+          <option>Uttar Pradesh</option>
+        </select>
+
+        <select name="course" required>
+          <option value="">Course Interested</option>
+          <option>B.Tech</option>
+          <option>MBA</option>
+          <option>BCA</option>
+          <option>MCA</option>
+        </select>
+
+        <select name="intake" required>
+          <option value="">Intake Year</option>
+          <option>2025</option>
+          <option>2026</option>
+        </select>
+
+        <label><input type="checkbox" name="consent" required /> I agree to be contacted.</label>
+
+        <button type="submit">Submit</button>
+        <div id="formMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="feesModal">
+    <div class="content">
+      <h2>Course-wise Fees</h2>
+      <div id="feesContent">Loading...</div>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+<script>
+const WEBHOOK_URL = "https://eolb9u7ypl3scjx.m.pipedream.net?";
+
+const form = document.getElementById("leadForm");
+const formMsg = document.getElementById("formMsg");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  if (!/^[6-9]\d{9}$/.test(data.phone)) {
+    formMsg.textContent = "Invalid phone number!";
+    formMsg.className = "error";
+    return;
+  }
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      formMsg.textContent = "Form submitted successfully!";
+      formMsg.className = "success";
+      form.reset();
+    } else throw new Error();
+  } catch (err) {
+    console.error(err);
+    formMsg.textContent = "Error submitting form!";
+    formMsg.className = "error";
+  }
+});
+
+// Modal Logic
+const modal = document.getElementById("feesModal");
+const checkFees = document.getElementById("checkFees");
+const closeModal = document.getElementById("closeModal");
+const feesContent = document.getElementById("feesContent");
+
+checkFees.onclick = async () => {
+  modal.style.display = "flex";
+  feesContent.innerHTML = "<p>Loading fees...</p>";
+
+  const json = {
+    courses: [
+      { name: "B.Tech - Computer Science", fee_min: 90000, fee_max: 160000 },
+      { name: "MBA - Business Administration", fee_min: 80000, fee_max: 140000 },
+      { name: "MCA - Computer Applications", fee_min: 70000, fee_max: 120000 },
+      { name: "B.Des - Design", fee_min: 85000, fee_max: 130000 }
+    ]
+  };
+
+  let html = "<table><thead><tr><th>Course</th><th>Fee Range</th></tr></thead><tbody>";
+  json.courses.forEach(c => {
+    html += `<tr><td>${c.name}</td><td>₹${c.fee_min} - ₹${c.fee_max} / year</td></tr>`;
+  });
+  html += "</tbody></table>";
+
+  feesContent.innerHTML = html;
+};
+
+closeModal.onclick = () => modal.style.display = "none";
+window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+</script>
+
+</body>
+</html>

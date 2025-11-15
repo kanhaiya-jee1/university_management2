@@ -1,0 +1,197 @@
+<!-- Redesigned Riverdale School of Technology Landing Page with Modern UI, Gradient Theme & Animations -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riverdale School of Technology - Admissions Open</title>
+
+  <style>
+    /* ---------- GLOBAL ---------- */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #ffe8e5, #ffd5cc);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: linear-gradient(135deg, #ff5733, #ff7a55);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      animation: fadeDown 1s ease-out;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 40px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* ---------- MAIN CARD ---------- */
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      animation: fadeUp 1s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #ff5733;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    /* ---------- FORM ---------- */
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 12px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #ff5733;
+      box-shadow: 0 0 8px rgba(255, 87, 51, 0.3);
+    }
+
+    /* ---------- BUTTON ---------- */
+    button {
+      background: linear-gradient(135deg, #ff5733, #ff7a55);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(255, 87, 51, 0.4);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .consent-row label {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .consent-row input[type="checkbox"] {
+      margin-right: 8px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
+    /* ---------- FORM MESSAGE ---------- */
+    #formMsg {
+      margin-top: 10px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Riverdale School of Technology</h1>
+    <p>Admissions Open for 2025 — AI, Robotics, Cloud Computing & More</p>
+  </header>
+
+  <main>
+    <h2>Apply for Admission</h2>
+
+    <form id="leadForm">
+      <input name="fullName" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="tel" name="phone" placeholder="Phone (10 digits)" pattern="[6-9]{1}[0-9]{9}" required>
+
+      <select name="course" required>
+        <option value="">Course Interested</option>
+        <option>B.Tech AI</option>
+        <option>B.Tech Cloud</option>
+        <option>B.Tech Robotics</option>
+      </select>
+
+      <div class="consent-row">
+        <label><input type="checkbox" name="consent" required> I agree to contact</label>
+        <button type="submit">Submit</button>
+      </div>
+
+      <div id="formMsg"></div>
+    </form>
+  </main>
+
+  <script>
+    const WEBHOOK_URL = "https://eolb9u7ypl3scjx.m.pipedream.net?";
+    const form = document.getElementById("leadForm");
+    const msg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      msg.textContent = "Submitting...";
+      msg.className = "";
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          msg.textContent = "Submitted successfully!";
+          msg.className = "success";
+          form.reset();
+        } else {
+          throw new Error("Bad response");
+        }
+      } catch (err) {
+        console.error(err);
+        msg.textContent = "Error! Try again.";
+        msg.className = "error";
+      }
+    });
+  </script>
+</body>
+</html>
